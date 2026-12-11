@@ -26,6 +26,22 @@ async function renderLabRuns(){
    '<section><h2>Run it yourself</h2><p>From the repository root, follow docs/RUNNER.md to prepare the Orders fixture and local.json against an existing Oracle database. No database or VM is supplied. For attributable process counts the default pool must be active and exclusive to this experiment.</p><h3>1 · Check and generate four ZIPs</h3><p>The standard experiment runs an indexed Orders lookup at 20 operations/s total, with 4 seconds of warm-up and 120 seconds measured per run.</p>'+cmd(0)+cmd(1)+'<h3>2 · Inspect the evidence</h3><p>Replace ZIP1 through ZIP4 with the four archive paths under Executions, in run order.</p>'+cmd(2)+'<h3>3 · Register and compare</h3><p>Use Demo Runs → Register run for each ZIP, or substitute your HTTPS Demo Runs URL in the command below. Select any member and open Compare experiment. Registration never generates load.</p>'+cmd(3)+'<p role="status" id="guide-feedback"></p></section>'+
    '<section><h2>How to interpret the results</h2><p><strong>The primary measure is open database server processes, including idle servers, at the same offered load.</strong> Process counts alone do not quantify CPU or memory savings.</p><p>'+caveat+' End-to-end p95 includes scheduling delay and the time until a response returns. Read throughput, errors and p95 together: fewer processes need not mean faster requests. Differences between runs do not establish their cause or predict customer response times.</p></section>';
   view.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const value=commands[+b.dataset.copy][1];try{await navigator.clipboard.writeText(value);$('#guide-feedback').textContent='Copied: '+value;}catch{const range=document.createRange();range.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#guide-feedback').textContent='Command selected. Use your system copy shortcut.';}});
+  const project='https://github.com/vmendo/drcp-capacity-lab';
+  const source=project+'/blob/42e12c96331a84856d669b8f5d8303ee4b874a80/';
+  function sourceLink(label,url){
+    const link=document.createElement('a');link.textContent=label;link.href=url;
+    link.target='_blank';link.rel='noopener noreferrer';return link;
+  }
+  const paths=['lab.py','lab.py','verify_experiment.py','register-experiment.cjs'];
+  view.querySelectorAll('.guide-command').forEach((row,i)=>{
+    row.append(sourceLink('View '+paths[i]+' on GitHub ↗',source+paths[i]));
+  });
+  const sources=document.createElement('p');
+  sources.append(sourceLink('Runner setup guide ↗',source+'docs/RUNNER.md'),' · ',
+    sourceLink('Prepare Orders (SQL) ↗',source+'sql/prepare.sql'),' · ',
+    sourceLink('Reset Orders (SQL) ↗',source+'sql/reset.sql'),' · ',
+    sourceLink('Project repository ↗',project));
+  view.querySelector('.guide-command').before(sources);
   const figures=labGuideFigures();
   for(const [id,svg] of Object.entries(figures)){const root=$('#guide-'+id).attachShadow({mode:'open'});root.innerHTML=svg;const el=root.querySelector('svg');el.style.cssText='display:block;width:100%;height:auto';}
   const seq=$('#guide-sequence').shadowRoot,play=$('#guide-play'),pause=$('#guide-pause'),animations=()=>seq.getAnimations();
