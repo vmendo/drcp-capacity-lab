@@ -1,0 +1,8 @@
+{
+  "dsn": "db.example.invalid:1521/app_service",
+  "user": "DRCP_PORTABLE_LAB",
+  "observer_dsn": "db.example.invalid:1521/root_service",
+  "observer_user": "C##DRCP_LAB_OBS",
+  "exclusive_default_pool": false,
+  "output": "Executions"
+}
