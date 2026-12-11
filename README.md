@@ -2,6 +2,8 @@
 
 How many Oracle server processes stay open when five replicas of **one Orders microservice** do the same work with Dedicated connections and with Database Resident Connection Pooling (DRCP)?
 
+Created by Victor Mendo. This independent demo is not an official Oracle project.
+
 | Start here | What you get | What you need |
 |---|---|---|
 | [Capacity Planner and results viewer (APEX)](docs/APEX.md) | Model an architecture in Home and Components, inspect estimates in Reports, then register measured runs and compare their results in Demo Runs. | An APEX workspace and its own parsing schema. No workload database credentials. |
