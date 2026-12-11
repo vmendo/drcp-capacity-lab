@@ -4,6 +4,15 @@ __pycache__/
 local*.json
 Executions/
 Wallet/
+wallet/
+secrets/
+runtime/
+*.zip
+*.key
+*.jks
+*.pfx
+*.log
+.DS_Store
 *.pem
 *.p12
 *.sso

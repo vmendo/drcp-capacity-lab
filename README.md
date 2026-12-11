@@ -4,6 +4,8 @@ Measure the Oracle server-process footprint needed to serve the same offered loa
 
 ## 1. Prepare an existing Oracle service (DBA + schema owner)
 
+**Tested deployment:** an already-running local Oracle AI Database 26ai Free 23.26.4 container. This is a validation target, not a component of the deliverable. See [validation evidence](VALIDATION.md).
+
 * Choose a non-production service and agree a window for five clients with four connections each. Have the DBA check that the default pool is already active, its capacity permits the test, and no other users use it throughout the measurement. The owner of the database controls whether DRCP is enabled: **this project never starts, stops or resizes it**. Never designate a production/shared default pool as exclusive. Both connection modes must reach the same database, instance and container. This adapter does not target named pools.
 * Use a dedicated workload schema with CREATE SESSION, CREATE TABLE and a small quota (2 MiB suffices on the tested Free lab). As that schema in the target service, execute **`@sql/prepare.sql` once** using SQLcl or SQL*Plus. It creates only DRCP_LAB_ORDERS and its 120 synthetic rows. It fails instead of replacing an existing table. The runner only reads this table. If the fixture was changed, the schema owner may explicitly execute `@sql/reset.sql`; it restores rows in this table only. For cleanup the owner may drop this one table; the runner never does so.
 * For **optional footprint measurement**, use a separate read-only observer able to connect to the **CDB root on the same instance**. Example grants for an existing common observer account (DBA runs in root; adapt names, PDB and local security policy):
@@ -52,5 +54,7 @@ These runs omit process metrics and explicitly report **not measured**. All four
 Each run saves one manifest-checked ZIP (effective config, result, request timings, samples, notes). Throughput counts successful completions in the window. Nearest-rank p95 runs from scheduled arrival to complete response. Latency is local to the test environment, not a production prediction. **No VM access or server CPU is assumed**; global host CPU and Oracle SQL/queue diagnostics from the original instrumented local lab are not part of this portable baseline.
 
 ## Optional visualization
+
+Offline verification: `python verify_experiment.py ZIP1 ZIP2 ZIP3 ZIP4` checks the archive checksums, configuration, run order, request totals and p95 without needing Oracle.
 
 The four ZIPs work without a viewer. With a compatible Demo Runs installation: register each ZIP, choose any member and click **Compare experiment**. No APEX/OCI URL is embedded. Optional upload helper: install Playwright locally (`npm install --no-save playwright`, `npx playwright install chromium`), then run `node register-experiment.cjs HTTPS_DEMO_RUNS_URL ZIP1 ZIP2 ZIP3 ZIP4` and sign in yourself. The old filename `register-pair.cjs` forwards to the same entry point. The viewer is not in the load path.
