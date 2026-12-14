@@ -11,6 +11,17 @@ Created by Victor Mendo. This independent demo is not an official Oracle project
 
 The ZIP is the hand-off. APEX neither launches the experiment nor sits between Orders and Oracle. The Planner's estimates are not measurements. You can model other services without running them, or run the entire Orders experiment without installing the Planner.
 
+## Run this lab with an AI assistant
+
+Open this checkout in your assistant and paste the prompt below. It reads the [drcp-lab skill](skills/drcp-lab/SKILL.md) directly; no skill installation or APEX AI configuration is required.
+
+```text
+Read skills/drcp-lab/SKILL.md and help me run this lab. Start with read-only checks.
+Ask whether I want the Orders experiment, the APEX Planner, or both. Tell me what
+is ready, what is missing, and what needs my approval before making changes.
+Do not ask me to paste passwords into chat.
+```
+
 ## What actually runs?
 
 ![One coordinator starts five parallel Orders replicas](docs/figures/lab-architecture.svg)
